@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Osuji Anayo Paschal — Network &amp; Security Systems Engineer</title>
+<meta name="description" content="Portfolio of Osuji Anayo Paschal — 15 years in enterprise network administration, systems support, and Cisco instruction. CCNP/CCNA certified.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0a0e13;
+    --bg-panel: #10161d;
+    --bg-panel-alt: #141b23;
+    --bg-raised: #182029;
+    --border: #212b35;
+    --border-bright: #2c3a47;
+    --text-primary: #e7eef4;
+    --text-secondary: #8291a1;
+    --text-dim: #4e5d6c;
+    --accent: #34d399;
+    --accent-dim: #1d6b53;
+    --amber: #f5a524;
+    --amber-dim: #8a611a;
+    --mono: 'IBM Plex Mono', ui-monospace, monospace;
+    --sans: 'Inter', -apple-system, sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--sans);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important;}
+  }
+
+  /* background grid */
+  .grid-bg{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 42px 42px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 20%, transparent 75%);
+  }
+
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 28px; position:relative; z-index:1;}
+
+  /* ---------- top bar ---------- */
+  header.topbar{
+    position:sticky; top:0; z-index:50;
+    background: rgba(10,14,19,0.86);
+    backdrop-filter: blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  .topbar-inner{
+    max-width:1080px; margin:0 auto; padding:14px 28px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .brand{
+    display:flex; align-items:center; gap:10px;
+    font-family: var(--mono); font-size:13px; font-weight:600; letter-spacing:0.03em;
+  }
+  .brand .dots{display:flex; gap:5px;}
+  .brand .dot{width:8px; height:8px; border-radius:50%;}
+  .dot.red{background:#ef4444;} .dot.amber{background:var(--amber);} .dot.green{background:var(--accent);}
+  nav.mainnav{display:flex; gap:26px; font-family:var(--mono); font-size:12.5px; color:var(--text-secondary);}
+  nav.mainnav a{transition:color .15s;}
+  nav.mainnav a:hover{color:var(--accent);}
+  .status-pill{
+    display:flex; align-items:center; gap:7px;
+    font-family:var(--mono); font-size:11.5px; color:var(--accent);
+    border:1px solid var(--accent-dim); background:rgba(52,211,153,0.06);
+    padding:5px 10px; border-radius:20px; letter-spacing:0.04em;
+  }
+  .status-pill .pulse{
+    width:6px; height:6px; border-radius:50%; background:var(--accent);
+    box-shadow:0 0 0 0 rgba(52,211,153,0.6);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(52,211,153,0.55);}
+    70%{box-shadow:0 0 0 7px rgba(52,211,153,0);}
+    100%{box-shadow:0 0 0 0 rgba(52,211,153,0);}
+  }
+  @media (max-width:760px){ nav.mainnav{display:none;} }
+
+  /* ---------- hero ---------- */
+  .hero{padding:64px 0 40px;}
+  .eyebrow{
+    font-family:var(--mono); font-size:12px; color:var(--accent);
+    letter-spacing:0.12em; text-transform:uppercase; margin-bottom:18px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:'>'; color:var(--text-dim);}
+  h1{
+    font-size:clamp(32px, 5vw, 52px); font-weight:800; letter-spacing:-0.02em;
+    line-height:1.08; margin-bottom:14px;
+  }
+  .role-line{
+    font-family:var(--mono); font-size:clamp(14px,2vw,17px); color:var(--text-secondary);
+    margin-bottom:26px;
+  }
+  .role-line .cursor{
+    display:inline-block; width:8px; height:16px; background:var(--accent);
+    margin-left:2px; animation:blink 1.1s steps(1) infinite; vertical-align:middle;
+  }
+  @keyframes blink{50%{opacity:0;}}
+  .hero-desc{
+    max-width:620px; color:var(--text-secondary); font-size:15.5px; margin-bottom:34px;
+  }
+  .hero-actions{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:52px;}
+  .btn{
+    font-family:var(--mono); font-size:13px; padding:11px 20px; border-radius:6px;
+    border:1px solid var(--border-bright); transition:all .15s; letter-spacing:0.02em;
+  }
+  .btn-primary{background:var(--accent); color:#06251a; border-color:var(--accent); font-weight:600;}
+  .btn-primary:hover{background:#3fe6ad;}
+  .btn-ghost{color:var(--text-primary);}
+  .btn-ghost:hover{border-color:var(--accent); color:var(--accent);}
+
+  /* metrics dashboard */
+  .metrics{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+    background:var(--border); border:1px solid var(--border); border-radius:10px; overflow:hidden;
+  }
+  @media (max-width:760px){ .metrics{grid-template-columns:repeat(2,1fr);} }
+  .metric{
+    background:var(--bg-panel); padding:22px 20px;
+  }
+  .metric .val{
+    font-family:var(--mono); font-size:26px; font-weight:700; color:var(--accent);
+    display:flex; align-items:baseline; gap:4px;
+  }
+  .metric .val .unit{font-size:14px; color:var(--text-dim); font-weight:500;}
+  .metric .label{
+    font-size:11.5px; color:var(--text-secondary); margin-top:6px; letter-spacing:0.02em;
+  }
+
+  /* ---------- section shell ---------- */
+  section{padding:76px 0;}
+  .section-head{display:flex; align-items:baseline; gap:14px; margin-bottom:34px;}
+  .section-tag{
+    font-family:var(--mono); font-size:12px; color:var(--text-dim); letter-spacing:0.08em;
+  }
+  h2{font-size:clamp(22px,3vw,28px); font-weight:700; letter-spacing:-0.01em;}
+  .rule{flex:1; height:1px; background:var(--border);}
+
+  /* ---------- experience log ---------- */
+  .log{border-left:1px solid var(--border); margin-left:6px;}
+  .entry{position:relative; padding:0 0 40px 30px;}
+  .entry:last-child{padding-bottom:4px;}
+  .entry::before{
+    content:''; position:absolute; left:-5px; top:4px;
+    width:9px; height:9px; border-radius:50%;
+    background:var(--bg); border:2px solid var(--accent);
+  }
+  .entry.current::before{background:var(--accent); box-shadow:0 0 0 3px rgba(52,211,153,0.18);}
+  .entry-top{
+    display:flex; flex-wrap:wrap; align-items:baseline; gap:10px; margin-bottom:6px;
+  }
+  .entry-role{font-size:17px; font-weight:700;}
+  .entry-time{
+    font-family:var(--mono); font-size:11.5px; color:var(--accent);
+    background:rgba(52,211,153,0.08); border:1px solid var(--accent-dim);
+    padding:2px 8px; border-radius:4px;
+  }
+  .entry-org{color:var(--text-secondary); font-size:14px; margin-bottom:12px;}
+  .entry ul{list-style:none; display:flex; flex-direction:column; gap:9px;}
+  .entry li{
+    font-size:14.5px; color:var(--text-secondary); padding-left:18px; position:relative;
+  }
+  .entry li::before{
+    content:'›'; position:absolute; left:0; color:var(--amber); font-family:var(--mono);
+  }
+  .entry li b{color:var(--text-primary); font-weight:600;}
+  .entry.compact{padding-bottom:26px;}
+  .entry.compact .entry-org{margin-bottom:6px;}
+
+  /* ---------- skills inventory ---------- */
+  .inv-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:16px;}
+  @media (max-width:700px){ .inv-grid{grid-template-columns:1fr;} }
+  .inv-card{
+    background:var(--bg-panel); border:1px solid var(--border); border-radius:10px; padding:20px 22px;
+  }
+  .inv-card .inv-head{
+    display:flex; align-items:center; justify-content:between; gap:8px; margin-bottom:14px;
+  }
+  .inv-card .inv-title{
+    font-family:var(--mono); font-size:12.5px; color:var(--amber); letter-spacing:0.06em;
+    text-transform:uppercase;
+  }
+  .pills{display:flex; flex-wrap:wrap; gap:8px;}
+  .pill{
+    font-size:12.5px; font-family:var(--mono); color:var(--text-secondary);
+    border:1px solid var(--border-bright); padding:5px 10px; border-radius:5px;
+    background:var(--bg-panel-alt);
+  }
+
+  /* ---------- certifications ---------- */
+  .cert-list{display:flex; flex-direction:column; border:1px solid var(--border); border-radius:10px; overflow:hidden;}
+  .cert-row{
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+    padding:16px 20px; background:var(--bg-panel); border-bottom:1px solid var(--border);
+  }
+  .cert-row:last-child{border-bottom:none;}
+  .cert-left{display:flex; align-items:center; gap:14px;}
+  .check{
+    width:20px; height:20px; border-radius:50%; background:rgba(52,211,153,0.12);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .check svg{width:11px; height:11px;}
+  .cert-name{font-size:14.5px; font-weight:600;}
+  .cert-issuer{font-size:12.5px; color:var(--text-dim);}
+  .cert-year{font-family:var(--mono); font-size:12.5px; color:var(--text-secondary);}
+  @media (max-width:600px){ .cert-issuer{display:none;} }
+
+  /* ---------- contact ---------- */
+  .contact-panel{
+    background:var(--bg-panel); border:1px solid var(--border); border-radius:12px;
+    padding:44px; text-align:center;
+  }
+  .contact-panel h2{margin-bottom:10px;}
+  .contact-panel p{color:var(--text-secondary); max-width:480px; margin:0 auto 28px; font-size:14.5px;}
+  .contact-links{display:flex; justify-content:center; gap:14px; flex-wrap:wrap;}
+  .clink{
+    font-family:var(--mono); font-size:13px; padding:10px 18px; border:1px solid var(--border-bright);
+    border-radius:6px; display:flex; align-items:center; gap:8px; transition:all .15s;
+  }
+  .clink:hover{border-color:var(--accent); color:var(--accent);}
+
+  footer{padding:34px 0 50px; text-align:center;}
+  footer p{font-family:var(--mono); font-size:11.5px; color:var(--text-dim);}
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="dots"><span class="dot red"></span><span class="dot amber"></span><span class="dot green"></span></span>
+      OSUJI_AP // NOC
+    </div>
+    <nav class="mainnav">
+      <a href="#overview">overview</a>
+      <a href="#experience">experience</a>
+      <a href="#skills">skills</a>
+      <a href="#certifications">certifications</a>
+      <a href="#contact">contact</a>
+    </nav>
+    <div class="status-pill"><span class="pulse"></span>AVAILABLE — REMOTE</div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero" id="overview">
+    <div class="eyebrow">system_status: operational</div>
+    <h1>Osuji Anayo Paschal</h1>
+    <div class="role-line">Senior IT Support Engineer / Network &amp; Systems Administrator / Cisco Academy Instructor<span class="cursor"></span></div>
+    <p class="hero-desc">
+      15 years keeping enterprise networks running for the people who depend on them. Currently Principal System Analyst at the University of Nigeria, Nsukka, supporting infrastructure for 5,000+ staff and students. CCNP and CCNA certified, with a track record of cutting downtime, cutting bandwidth waste, and training the next set of network engineers.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#contact">Open a channel →</a>
+      <a class="btn btn-ghost" href="#experience">View work log</a>
+      <a class="btn btn-ghost" href="mailto:simplyarnie1@gmail.com">Email directly</a>
+    </div>
+
+    <div class="metrics">
+      <div class="metric">
+        <div class="val">15<span class="unit">yrs</span></div>
+        <div class="label">Network &amp; systems experience</div>
+      </div>
+      <div class="metric">
+        <div class="val">5,000<span class="unit">+</span></div>
+        <div class="label">Staff &amp; students supported</div>
+      </div>
+      <div class="metric">
+        <div class="val">89<span class="unit">%</span></div>
+        <div class="label">Downtime reduction (4h → 45min)</div>
+      </div>
+      <div class="metric">
+        <div class="val">1,000<span class="unit">+</span></div>
+        <div class="label">Students trained (CCNA/IT Essentials)</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="section-head">
+      <span class="section-tag">01</span>
+      <h2>Work log</h2>
+      <div class="rule"></div>
+    </div>
+
+    <div class="log">
+      <div class="entry current">
+        <div class="entry-top">
+          <span class="entry-role">Principal System Analyst</span>
+          <span class="entry-time">2015 — present</span>
+        </div>
+        <div class="entry-org">University of Nigeria, Nsukka (UNN) · Nsukka, Enugu</div>
+        <ul>
+          <li>Provides IT infrastructure support for <b>5,000+ staff and students</b>, covering system administration, network management, and end-user support.</li>
+          <li>Deployed a <b>WSUS server</b> to manage Windows updates locally — cut peak-hour bandwidth usage by <b>30%</b> and dropped monthly slow-network complaints from 15 to 3.</li>
+          <li>Implemented <b>PRTG network monitoring</b> across core switches, routers, and the server room — brought average downtime from 4 hours to <b>45 minutes</b>, reducing internet-down complaints by 60% within two months.</li>
+          <li>Resolved a critical outage from a failed core distribution switch serving 200+ staff — migrated connections to backup hardware, restored VLANs and trunk ports from saved configs, full connectivity same day.</li>
+          <li>Manages Windows Server 2019 file/print servers, Active Directory, email systems, subdomains, and WordPress administration.</li>
+          <li>Handles ticketing through Zendesk and a custom Google Forms/Sheets tracker, with satisfaction follow-up on every close.</li>
+        </ul>
+      </div>
+
+      <div class="entry current">
+        <div class="entry-top">
+          <span class="entry-role">Cisco Networking Academy Instructor</span>
+          <span class="entry-time">2019 — present</span>
+        </div>
+        <div class="entry-org">University of Nigeria, Nsukka (UNN Chapter)</div>
+        <ul>
+          <li>Trains undergraduates, postgraduates, and staff on <b>IT Essentials and CCNA</b> — network fundamentals, security protocols, intrusion detection, firewall configuration, risk assessment.</li>
+          <li>Has taught <b>1,000+ students</b> across multiple cohorts, translating dense network concepts into hands-on learning.</li>
+          <li>Supports incident response coordination during suspected network security events, minimizing downtime and data exposure.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-top">
+          <span class="entry-role">Front Office Engineer</span>
+          <span class="entry-time">2013 — 2015</span>
+        </div>
+        <div class="entry-org">Huawei Technologies Limited · Nigeria</div>
+        <ul>
+          <li>Monitored and maintained live mobile network sites across assigned regions, ensuring consistent uptime and service reliability.</li>
+          <li>Performed threat detection and escalated network anomalies through proper incident channels.</li>
+        </ul>
+      </div>
+
+      <div class="entry compact">
+        <div class="entry-top">
+          <span class="entry-role">IT Support Technician</span>
+          <span class="entry-time">2010 — 2013</span>
+        </div>
+        <div class="entry-org">Lekki Concession Company · Lagos, Nigeria — on-site support for toll lane operations, troubleshooting computers, printers, and lane management systems.</div>
+      </div>
+
+      <div class="entry compact">
+        <div class="entry-top">
+          <span class="entry-role">Telesales &amp; Customer Support Representative</span>
+          <span class="entry-time">2010 — 2011</span>
+        </div>
+        <div class="entry-org">Zain Nigeria (via Customer Contact Solutions Nigeria Ltd) — managed inbound/outbound customer interactions and satisfaction surveys.</div>
+      </div>
+
+      <div class="entry compact">
+        <div class="entry-top">
+          <span class="entry-role">IT Student (Industrial Training)</span>
+          <span class="entry-time">pre-2006</span>
+        </div>
+        <div class="entry-org">GIL-Online — OS installations and imaging deployed across 100+ laptops; hardware/software troubleshooting for end users.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="section-head">
+      <span class="section-tag">02</span>
+      <h2>System inventory</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="inv-grid">
+      <div class="inv-card">
+        <div class="inv-head"><span class="inv-title">Networking</span></div>
+        <div class="pills">
+          <span class="pill">Cisco IOS</span><span class="pill">CCNP (Switch)</span><span class="pill">CCNA R&amp;S</span>
+          <span class="pill">VPN Setup</span><span class="pill">VLAN Config</span><span class="pill">Trunk Ports</span>
+          <span class="pill">PRTG Monitoring</span>
+        </div>
+      </div>
+      <div class="inv-card">
+        <div class="inv-head"><span class="inv-title">Security</span></div>
+        <div class="pills">
+          <span class="pill">Wireshark</span><span class="pill">Nessus</span><span class="pill">Kali Linux</span>
+          <span class="pill">Metasploit</span><span class="pill">Firewall Config</span><span class="pill">Intrusion Detection</span>
+          <span class="pill">Antivirus Deployment</span>
+        </div>
+      </div>
+      <div class="inv-card">
+        <div class="inv-head"><span class="inv-title">Systems Admin</span></div>
+        <div class="pills">
+          <span class="pill">Windows Server 2003–2019</span><span class="pill">Active Directory</span>
+          <span class="pill">File / Print Servers</span><span class="pill">WSUS</span><span class="pill">Linux</span>
+        </div>
+      </div>
+      <div class="inv-card">
+        <div class="inv-head"><span class="inv-title">Support &amp; Ticketing</span></div>
+        <div class="pills">
+          <span class="pill">Zendesk</span><span class="pill">Google Forms/Sheets</span>
+          <span class="pill">End-user Support</span><span class="pill">IT Documentation</span><span class="pill">Staff Training</span>
+        </div>
+      </div>
+      <div class="inv-card">
+        <div class="inv-head"><span class="inv-title">Web &amp; Tools</span></div>
+        <div class="pills">
+          <span class="pill">WordPress</span><span class="pill">cPanel</span><span class="pill">Subdomain Mgmt</span>
+          <span class="pill">Email Systems</span><span class="pill">Cisco Packet Tracer</span>
+        </div>
+      </div>
+      <div class="inv-card">
+        <div class="inv-head"><span class="inv-title">Frontend</span></div>
+        <div class="pills">
+          <span class="pill">HTML</span><span class="pill">CSS</span><span class="pill">JavaScript</span>
+          <span class="pill">React</span><span class="pill">Next.js</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="certifications">
+    <div class="section-head">
+      <span class="section-tag">03</span>
+      <h2>Verified credentials</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="cert-list">
+      <div class="cert-row">
+        <div class="cert-left">
+          <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></span>
+          <div><div class="cert-name">Cisco Certified Network Professional (CCNP) — Switch</div><div class="cert-issuer">Cisco Learning Network</div></div>
+        </div>
+        <span class="cert-year">2014</span>
+      </div>
+      <div class="cert-row">
+        <div class="cert-left">
+          <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></span>
+          <div><div class="cert-name">Cisco Certified Network Associate (CCNA)</div><div class="cert-issuer">Cisco Learning Network</div></div>
+        </div>
+        <span class="cert-year">2011</span>
+      </div>
+      <div class="cert-row">
+        <div class="cert-left">
+          <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></span>
+          <div><div class="cert-name">Foundations of Cybersecurity</div><div class="cert-issuer">Coursera — Google</div></div>
+        </div>
+        <span class="cert-year">2023</span>
+      </div>
+      <div class="cert-row">
+        <div class="cert-left">
+          <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></span>
+          <div><div class="cert-name">Cyber Attack Countermeasures</div><div class="cert-issuer">Coursera — New York University</div></div>
+        </div>
+        <span class="cert-year">2020</span>
+      </div>
+      <div class="cert-row">
+        <div class="cert-left">
+          <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></span>
+          <div><div class="cert-name">Introduction to Cyber Attacks</div><div class="cert-issuer">Coursera — New York University</div></div>
+        </div>
+        <span class="cert-year">2020</span>
+      </div>
+      <div class="cert-row">
+        <div class="cert-left">
+          <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></span>
+          <div><div class="cert-name">Microsoft Certified Systems Administrator (MCSA)</div><div class="cert-issuer">Microsoft</div></div>
+        </div>
+        <span class="cert-year">2009</span>
+      </div>
+      <div class="cert-row">
+        <div class="cert-left">
+          <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></span>
+          <div><div class="cert-name">Microsoft Certified Professional (MCP)</div><div class="cert-issuer">Microsoft</div></div>
+        </div>
+        <span class="cert-year">2009</span>
+      </div>
+      <div class="cert-row">
+        <div class="cert-left">
+          <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></span>
+          <div><div class="cert-name">N.I.I.T Certified Network Engineer — Server 2003</div><div class="cert-issuer">N.I.I.T</div></div>
+        </div>
+        <span class="cert-year">2009</span>
+      </div>
+      <div class="cert-row">
+        <div class="cert-left">
+          <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></span>
+          <div><div class="cert-name">Frontend Development</div><div class="cert-issuer">GenesysTechHub</div></div>
+        </div>
+        <span class="cert-year">2024</span>
+      </div>
+      <div class="cert-row">
+        <div class="cert-left">
+          <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></span>
+          <div><div class="cert-name">B.Sc. Computer Science</div><div class="cert-issuer">Ebonyi State University</div></div>
+        </div>
+        <span class="cert-year">2006</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact-panel">
+      <div class="eyebrow" style="justify-content:center;">incoming_connection: ready</div>
+      <h2>Let's talk network security</h2>
+      <p>Open to remote network security engineering roles. Available for technical assessments, calls, and async work across time zones.</p>
+      <div class="contact-links">
+        <a class="clink" href="mailto:simplyarnie1@gmail.com">✉ simplyarnie1@gmail.com</a>
+        <a class="clink" href="tel:+2347035007796">☎ +234 703 500 7796</a>
+        <span class="clink">📍 Nsukka, Enugu, Nigeria</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>OSUJI_AP // last config change: 2026 · built &amp; maintained personally</p>
+</footer>
+
+</body>
+</html>
